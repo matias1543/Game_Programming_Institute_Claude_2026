@@ -46,6 +46,17 @@
 * Contribuir a proyectos de código abierto (por ejemplo, Godot)
 * Comunidades locales de desarrolladores
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: contar un proyecto en una entrevista (STAR)
+* **Situación:** juego de plataformas en equipo de 2, 8 semanas
+* **Tarea:** el salto se sentía injusto en playtests
+* **Acción:** agregué coyote time y buffer de salto, con parámetros en el Inspector para ajustarlos con el diseñador
+* **Resultado:** los saltos fallidos que los jugadores reportaban como "injustos" bajaron de 3 de 5 jugadores a 0 de 5
+
+### Contraejemplo
+* Un portfolio con 8 proyectos empezados, ninguno con build jugable: muestra entusiasmo, pero no capacidad de terminar
+
 ## Errores frecuentes
 * Portfolio con tutoriales copiados
 * Repositorios sin README ni explicación
@@ -68,3 +79,14 @@
 3. ¿Qué tipo de ejercicios aparecen en una prueba técnica?
 4. Según tu experiencia previa, ¿qué rol te queda más cerca?
 5. ¿Por qué un proyecto chico terminado vale más que uno grande sin terminar?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Hace herramientas para que el resto del equipo trabaje mejor: extensiones del editor, validadores, importadores, automatización de builds y pipelines de assets.
+2. Qué es y cómo jugarlo (enlace al build), tu rol, la arquitectura (un diagrama simple), las decisiones importantes con alternativas descartadas y lo que aprendiste.
+3. Ejercicios de programación (algoritmos, matemática de vectores), revisión de código con problemas, implementar una mecánica chica en un motor y preguntas de diseño de sistemas.
+4. Respuesta personal. Ejemplo: quien viene de desarrollo web o backend suele estar cerca de herramientas, networking o UI; quien viene del arte técnico, de gráficos y shaders.
+5. Porque terminar exige resolver lo difícil (menús, guardado, pulido, build, publicación) y demuestra que podés entregar; uno grande sin terminar no muestra eso.
+
+</details>

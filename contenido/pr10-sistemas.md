@@ -58,6 +58,30 @@ cada frame:
 * Pantallas: menú principal, pausa (con `Time.timeScale`), opciones (con guardado, PR12), HUD
 * Navegación con teclado y joystick, no solo mouse (accesibilidad)
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: datos de un golpe
+```csharp
+public readonly struct DatosDanio
+{
+    public readonly int Cantidad;
+    public readonly Vector3 Punto;        // para las partículas
+    public readonly Vector3 Empuje;       // dirección y fuerza del knockback
+    public readonly GameObject Atacante;  // para no dañarse a sí mismo y para estadísticas
+    public readonly TipoDanio Tipo;       // fuego, hielo...: resistencias
+
+    public DatosDanio(int cantidad, Vector3 punto, Vector3 empuje, GameObject atacante = null, TipoDanio tipo = TipoDanio.Fisico)
+    { Cantidad = cantidad; Punto = punto; Empuje = empuje; Atacante = atacante; Tipo = tipo; }
+}
+```
+Un solo método `RecibirDanio(DatosDanio)` sirve para espadas, trampas, caídas y explosiones.
+
+### Ejemplo en un juego
+* En los juegos de acción, el sistema de interacción suele ser uno solo: puertas, palancas, personajes y cofres comparten el mismo botón y el mismo aviso
+
+### Contraejemplo
+* Un inventario donde la UI guarda qué objeto hay en cada casillero: al cerrar la ventana o cambiar de escena, se pierde
+
 ## Errores frecuentes
 * La UI que modifica directamente el estado del juego
 * Hitboxes activas durante toda la animación
@@ -84,3 +108,14 @@ cada frame:
 3. ¿Qué diferencia hay entre la definición de un objeto y su instancia en el inventario?
 4. ¿Cómo evitás que un ataque golpee varias veces al mismo enemigo?
 5. ¿Por qué la UI no debería guardar estado del juego?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Para que el jugador interactúe con cualquier objeto sin conocer su tipo: se agregan objetos nuevos sin tocar el código del jugador.
+2. El punto de impacto, la dirección y fuerza del empuje, quién atacó, el tipo de daño (fuego, físico) y si es crítico.
+3. La **definición** (un ScriptableObject) tiene los datos fijos y compartidos: nombre, ícono, pila máxima. La **instancia** en el inventario tiene el estado propio: cantidad, durabilidad.
+4. Guardando en un conjunto (`HashSet`) a quién ya se golpeó durante ese ataque y vaciándolo al empezar el siguiente.
+5. Porque la UI se destruye, se recrea y depende de la pantalla; el estado tiene que vivir en el modelo, para guardarlo, testearlo y mostrarlo en cualquier vista.
+
+</details>

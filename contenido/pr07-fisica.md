@@ -51,6 +51,19 @@ bool enElPiso = Physics.Raycast(transform.position, Vector3.down, out RaycastHit
 * Versiones **NonAlloc** / con buffer para no generar basura en consultas frecuentes (`Physics.RaycastNonAlloc`, `Physics.OverlapSphereNonAlloc`)
 * Usos: detectar piso, línea de visión, disparos instantáneos (*hitscan*), interacción con el mouse
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: el túnel en números
+* Bala a 300 u/s, paso de física de 0,02 s → avanza **6 u por paso**
+* Una pared de 0,5 u de espesor: en un paso la bala está antes y en el siguiente ya está 5,5 u detrás → nunca se superponen → **la atraviesa**
+* Soluciones: detección continua (*Continuous Dynamic*), o un raycast desde la posición anterior a la nueva en cada paso
+
+### Ejemplo en un juego
+* Los juegos de disparos suelen resolver las balas rápidas como *hitscan* (un raycast instantáneo) y reservan los proyectiles físicos para lo que se ve viajar (granadas, flechas)
+
+### Contraejemplo
+* Mover un objeto con Rigidbody dinámico usando `transform.position`: la física no se entera del movimiento, atraviesa paredes y empuja de forma errática
+
 ## Errores frecuentes
 * Mover un Rigidbody dinámico cambiando `transform.position` (la física y el transform se pelean)
 * Collider sin Rigidbody esperando que lleguen `OnCollisionEnter`
@@ -77,3 +90,14 @@ bool enElPiso = Physics.Raycast(transform.position, Vector3.down, out RaycastHit
 3. ¿Cuándo usarías un Rigidbody cinemático?
 4. ¿Qué diferencia hay entre una colisión y un trigger?
 5. ¿Para qué sirve la matriz de colisiones por capas?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Para que la simulación sea estable y dé el mismo resultado sin importar los fps: con pasos variables, un frame lento haría saltos grandes, y los objetos se atravesarían o explotarían.
+2. Un objeto rápido avanza tanto en un paso que pasa de un lado al otro de un collider sin superponerse nunca. Se evita con detección continua, colliders más gruesos, velocidades menores o raycasts entre la posición anterior y la nueva.
+3. Para algo que se mueve por código pero tiene que empujar a otros sin ser empujado: plataformas móviles, puertas, ascensores.
+4. Una **colisión** produce una respuesta física (los objetos se empujan y no se atraviesan); un **trigger** solo avisa que hubo superposición, sin respuesta física (zonas, recolectables).
+5. Para definir qué capas interactúan con cuáles (por ejemplo, que las balas del jugador no lo golpeen a él): evita errores y ahorra cálculos.
+
+</details>

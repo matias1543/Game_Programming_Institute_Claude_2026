@@ -2,6 +2,10 @@
 
 [Ver consigna](../../../consignas/pr11/ej2.md)
 
+> **Modo examen:** mirá esta resolución **después** de intentar el ejercicio. Es una respuesta de referencia: tu versión puede ser distinta y estar muy bien si cumple los criterios de la autocorrección.
+
+## Respuesta
+
 Resultados verificados con [`grillas.py`](../../pr03/grillas.py):
 
 | Algoritmo | Costo del camino | Pasos | Nodos expandidos |
@@ -93,3 +97,29 @@ static (int x, int y) Buscar(string[] mapa, char c)
 ```
 *`PriorityQueue` no permite actualizar prioridades: se agrega el nodo otra vez y se descartan las entradas viejas con el conjunto `cerrados` (técnica habitual).*
 </details>
+
+### Respuesta de referencia
+
+La implementación completa ya está en la sección anterior y los valores están verificados con `grillas.py`: **costo 11** con Dijkstra y con A*, pero A* expande **19 nodos** contra **51** de Dijkstra. BFS encuentra un camino más corto en pasos (9) pero mucho más caro (25), porque atraviesa el pantano.
+
+## Cómo se llega
+
+1. Resolvé un caso chico en papel
+2. Implementá Dijkstra con cola de prioridad
+3. Agregá la heurística Manhattan
+4. Compará costos y nodos expandidos con BFS
+
+## Errores frecuentes
+
+* Heurística que sobreestima (deja de ser óptimo)
+* Ignorar el costo del pantano
+* No contar nodos expandidos
+
+## Autocorrección (sobre 10)
+
+| Criterio | Puntos |
+|---|---|
+| A* con costos y Manhattan | 4 |
+| Resultado de costo 11 | 2 |
+| Comparación con BFS y Dijkstra | 2 |
+| Explicación de por qué la heurística reduce nodos | 2 |

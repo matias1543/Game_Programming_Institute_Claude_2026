@@ -94,6 +94,35 @@ jugador.OnVidaCambio += vida => Console.WriteLine($"Vida: {vida}");
 * **LINQ**: consultas sobre colecciones (`enemigos.Where(e => e.EstaVivo).OrderBy(e => e.Vida)`)
   * Cómodo en herramientas y menús. **Cuidado** en código que se ejecuta cada frame: genera basura de memoria (PR15)
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: encapsular una regla
+Regla: "el oro nunca es negativo y se puede saber si alcanza para comprar".
+```csharp
+public class Billetera
+{
+    public int Oro { get; private set; }
+    public event Action<int>? OnCambio;
+
+    public void Sumar(int cantidad) { if (cantidad > 0) { Oro += cantidad; OnCambio?.Invoke(Oro); } }
+
+    public bool Gastar(int cantidad)
+    {
+        if (cantidad <= 0 || cantidad > Oro) return false;   // la regla vive en un solo lugar
+        Oro -= cantidad;
+        OnCambio?.Invoke(Oro);
+        return true;
+    }
+}
+```
+Nadie puede hacer `billetera.Oro = -50`; la tienda, el cofre y la UI usan la misma regla.
+
+### Ejemplo en un juego
+* Unity mismo es un ejemplo de composición: un `GameObject` no hereda de "Enemigo volador"; tiene un `Rigidbody`, un `Collider`, un `Animator` y tus scripts
+
+### Contraejemplo
+* `class Fantasma : Volador` con el método `Disparar()` copiado de `Arquero`: cuando cambia el disparo, hay que acordarse de cambiarlo en dos lugares
+
 ## Errores frecuentes
 * Hacer todo `public` "para que funcione"
 * Herencias de 4 o 5 niveles
@@ -120,3 +149,14 @@ jugador.OnVidaCambio += vida => Console.WriteLine($"Vida: {vida}");
 3. Dá un ejemplo de jerarquía de herencia que se rompe y cómo lo resolvería la composición.
 4. ¿Para qué sirve un evento? ¿Qué pasa si no te desuscribís?
 5. ¿Por qué conviene evitar LINQ en código que se ejecuta cada frame?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Que cualquiera puede leer el valor, pero solo la propia clase lo modifica: las reglas (por ejemplo, que la vida no sea negativa) se cumplen siempre.
+2. Porque `position` es una propiedad que devuelve una **copia** de un `struct` (`Vector3`); modificar `.x` de la copia no tendría efecto, y el compilador lo impide. Se copia, se modifica y se asigna de vuelta.
+3. `Enemigo → Volador` y `Enemigo → Tirador`: un enemigo que vuela y dispara no entra en ninguna rama sin duplicar código. Con composición, el enemigo tiene un componente de vuelo y uno de disparo.
+4. Para avisar que algo pasó sin conocer a quién le interesa (la vida avisa que bajó; la UI, el audio y las estadísticas escuchan). Si no te desuscribís, el emisor mantiene la referencia: el objeto no se libera y se sigue llamando a un método de un objeto destruido (en Unity, `MissingReferenceException`).
+5. Porque la mayoría de las consultas crean objetos temporales (iteradores, cierres) que generan basura de memoria; cada frame suma, y el recolector de basura termina causando tirones.
+
+</details>

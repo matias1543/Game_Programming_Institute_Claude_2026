@@ -84,6 +84,20 @@ public:
 * Preguntas para decidir: ¿2D o 3D? ¿Qué sabe el equipo? ¿A qué plataformas apunta? ¿Qué escala de proyecto?
 * **Lo que importa es transferible**: matemática, patrones, arquitectura, IA, optimización
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: el mismo evento en tres motores
+| | Unity (C#) | Godot (GDScript) | Unreal (Blueprints) |
+|---|---|---|---|
+| Declarar | `public event Action OnMuerte;` | `signal muerte` | *Event Dispatcher* `OnMuerte` |
+| Emitir | `OnMuerte?.Invoke();` | `muerte.emit()` | *Call* OnMuerte |
+| Escuchar | `vida.OnMuerte += Morir;` | `vida.muerte.connect(morir)` | *Bind Event to* OnMuerte |
+
+La idea es la misma: quien emite no conoce a quien escucha.
+
+### Contraejemplo
+* Elegir motor porque "es el que usan los estudios grandes" para un juego 2D de un mes hecho por una persona
+
 ## Errores frecuentes
 * Programar en otro motor "como en Unity" sin aprender sus convenciones
 * Elegir motor por moda
@@ -108,3 +122,14 @@ public:
 3. ¿Para qué sirven las macros `UPROPERTY` y `UFUNCTION`?
 4. ¿Qué se suele hacer en C++ y qué en Blueprints?
 5. ¿Qué motor elegirías para un juego 2D chico y por qué?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Una **escena** guardada (`.tscn`) que se puede instanciar dentro de otras escenas.
+2. El sistema de eventos de Godot: un nodo emite una señal y otros nodos conectados a ella reaccionan, sin que el emisor los conozca.
+3. Exponen variables y funciones de C++ al sistema de reflexión del motor: así se ven en el editor, se serializan, se pueden usar desde Blueprints y participan de la recolección de basura.
+4. En C++: sistemas base, lógica que necesita rendimiento y estructuras reutilizables. En Blueprints: comportamiento específico de niveles, prototipos y ajustes que hacen diseñadores.
+5. Respuesta abierta. Ejemplo: Godot, porque su 2D es nativo y liviano, es libre y sin regalías, y para un proyecto chico alcanza; o Unity, si ya se conoce y se necesita web o consolas.
+
+</details>

@@ -68,6 +68,27 @@ private void Update()
 * **ECS / DOTS** (Entities): arquitectura orientada a datos para decenas de miles de entidades
 * **Cuándo sí**: simulaciones masivas (multitudes, partículas lógicas, RTS). **Cuándo no**: la mayoría de los juegos indie, donde el costo de complejidad no se justifica
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: presupuesto de un frame
+A 60 fps hay **16,6 ms**. Un reparto de ejemplo para un juego de acción:
+
+| Parte | Presupuesto |
+|---|---|
+| Scripts de juego | 4 ms |
+| Física | 3 ms |
+| Animación | 2 ms |
+| Render (CPU) | 4 ms |
+| Margen | 3,6 ms |
+
+Si el Profiler muestra scripts en 9 ms, ya se sabe dónde buscar.
+
+### Ejemplo en un juego
+* Los juegos con miles de unidades (estrategia, simulación de multitudes) usan arquitecturas orientadas a datos; un juego de plataformas con 30 enemigos no lo necesita
+
+### Contraejemplo
+* "Optimizar" reemplazando todos los `foreach` por `for` sin haber medido: el cuello de botella real era la GPU
+
 ## Errores frecuentes
 * Optimizar sin medir ("seguro que es la IA")
 * Medir en el editor y no en el build
@@ -96,3 +117,14 @@ private void Update()
 3. Nombrá tres fuentes de basura de memoria en código que corre cada frame.
 4. ¿Cómo sabés si el cuello de botella es la CPU o la GPU?
 5. ¿Cuándo vale la pena usar ECS?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. 1000 / 60 ≈ **16,6 ms**.
+2. Porque el editor agrega su propio costo (inspector, escena, verificaciones) y compila distinto: los números no representan el juego real. Se mide en un build de desarrollo.
+3. Concatenar strings (por ejemplo, textos de la UI), LINQ y lambdas que capturan variables, y llamadas que devuelven arreglos nuevos (`GetComponents`, `FindObjectsByType`, `RaycastAll`). También: `new` de clases en cada frame.
+4. Comparando los tiempos de CPU y GPU en el Profiler: si la CPU tarda más que el frame y la GPU espera, es CPU; si la CPU espera a la GPU, es GPU. Otra prueba: bajar la resolución; si mejora mucho, es GPU.
+5. Cuando hay decenas de miles de entidades parecidas y el resto de las optimizaciones no alcanzan; en un juego chico, agrega complejidad sin beneficio.
+
+</details>

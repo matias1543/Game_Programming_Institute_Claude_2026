@@ -54,6 +54,19 @@ public static class HerramientasEscena
 }
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: ¿vale la pena la herramienta?
+* Tarea manual: revisar que cada uno de 120 enemigos tenga datos asignados, ≈ 15 min por nivel, 3 veces por semana → **45 min por semana**
+* Validador automático: ≈ 2 horas de programación
+* Se recupera en menos de 3 semanas, y además encuentra errores que a mano se pasan
+
+### Ejemplo en un equipo
+* Un rango (`[Range(0, 20)]`) con tooltip "unidades por segundo" evita que un diseñador ponga 200 y crea que el enemigo está roto
+
+### Contraejemplo
+* Una ventana de editor con 30 opciones para un problema que aparece una vez por mes: más tiempo en mantenerla que el que ahorra
+
 ## Errores frecuentes
 * Herramientas que nadie pidió ni usa
 * Código de editor dentro del build (falla al compilar el juego)
@@ -79,3 +92,14 @@ public static class HerramientasEscena
 3. ¿Qué atributos usarías para que un diseñador ajuste valores con seguridad?
 4. ¿Para qué sirve `Undo.RecordObject`?
 5. Proponé una herramienta para un problema concreto de un equipo.
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Vale la pena cuando la tarea se repite mucho, es propensa a errores o la hace alguien que no programa; no, cuando es rara, cambia todo el tiempo o la herramienta costaría más de lo que ahorra.
+2. Porque usa la API del editor (`UnityEditor`), que no existe en el juego compilado: si quedara fuera de esa carpeta, el build fallaría.
+3. `[Range]` y `[Min]` para limitar valores, `[Tooltip]` con la unidad, `[Header]` para agrupar y `[SerializeField]` para exponer sin hacer público.
+4. Para registrar el estado del objeto antes de modificarlo desde una herramienta, de modo que el cambio se pueda deshacer con Ctrl+Z y se marque como modificado.
+5. Respuesta abierta. Ejemplo: "los niveles tienen monedas inalcanzables" → una herramienta que marca con un gizmo rojo las monedas a las que el jugador no puede llegar según sus métricas de salto.
+
+</details>

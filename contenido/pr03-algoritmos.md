@@ -65,6 +65,19 @@ BFS(inicio, objetivo):
 * **Aleatoriedad**: `System.Random` con **semilla** (*seed*) para que una generación sea reproducible; mezcla de Fisher–Yates para barajar
 * **Generación procedural básica**: *random walk* para cuevas, autómatas celulares para terreno
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: elegir con números
+1.000 enemigos verifican si están cerca de cada otro enemigo, a 60 fps:
+* Todos contra todos: 1.000 × 1.000 = 1.000.000 comparaciones por frame → 60 millones por segundo
+* Con una grilla de celdas donde cada enemigo revisa ≈ 20 vecinos: 1.000 × 20 = 20.000 por frame (**50 veces menos**)
+
+### Ejemplo en un juego
+* Los juegos de estrategia en tiempo real calculan caminos para cientos de unidades; muchos usan una búsqueda compartida (un *flow field*: un mapa de direcciones hacia el objetivo calculado una vez) en lugar de un A* por unidad
+
+### Contraejemplo
+* Ordenar la lista entera de enemigos por distancia cada frame para quedarse con el primero: O(n log n) cuando un recorrido de O(n) alcanza
+
 ## Errores frecuentes
 * Buscar con `List.Contains` o `Find` dentro de un loop (O(n²) escondido)
 * Quitar elementos de una lista mientras se la recorre con `foreach`
@@ -91,3 +104,24 @@ BFS(inicio, objetivo):
 3. Escribí el pseudocódigo de BFS.
 4. ¿Qué diferencia hay entre BFS y Dijkstra?
 5. ¿Para qué sirve usar una semilla en la generación procedural?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Porque 1.000² = 1.000.000 de operaciones por frame, 60 millones por segundo, dentro de un presupuesto de 16,6 ms por frame que comparte con todo lo demás.
+2. Un `HashSet` (o un arreglo de `bool` del tamaño de la grilla): consultar si una celda ya fue visitada es O(1), mientras que en una lista es O(n).
+3. ```
+cola = [inicio]; vinoDe = {inicio: ninguno}
+mientras la cola no esté vacía:
+    actual = sacar de la cola
+    si actual == meta: reconstruir el camino con vinoDe
+    para cada vecino transitable de actual:
+        si vecino no está en vinoDe:
+            vinoDe[vecino] = actual
+            agregar vecino a la cola
+no hay camino
+```
+4. BFS encuentra el camino con **menos pasos** (todos cuestan lo mismo); Dijkstra encuentra el de **menor costo** cuando los movimientos tienen costos distintos, usando una cola de prioridad.
+5. Para que la misma semilla genere siempre el mismo resultado: reproducir bugs, compartir niveles ("semilla del día") y testear.
+
+</details>

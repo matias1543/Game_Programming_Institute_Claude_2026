@@ -2,6 +2,10 @@
 
 [Ver consigna](../../../consignas/pr03/ej3.md)
 
+> **Modo examen:** mirá esta resolución **después** de intentar el ejercicio. Es una respuesta de referencia: tu versión puede ser distinta y estar muy bien si cumple los criterios de la autocorrección.
+
+## Respuesta
+
 **Resultado esperado** (verificado con [`grillas.py`](../grillas.py)): **19 pasos**, 51 celdas visitadas.
 ```
 S...#.....
@@ -85,3 +89,29 @@ Console.WriteLine($"Pasos: {camino.Count - 1}. Celdas visitadas: {vinoDe.Count}"
 ```
 *Nota:* "celdas visitadas" acá cuenta las celdas descubiertas (agregadas a `vinoDe`); puede diferir un poco del conteo de la referencia en Python, que cuenta las celdas sacadas de la cola.
 </details>
+
+### Respuesta de referencia
+
+La implementación completa ya está en la sección anterior y está verificada con el script `grillas.py`: **19 pasos**, **51 celdas visitadas**. Para el caso sin camino, encerrá la G con dos paredes: la fila 8 pasa a `......#.#G` y la fila 9 a `####.....#` y verificá que el programa informe "no hay camino" sin errores.
+
+## Cómo se llega
+
+1. Resolvé un mapa de 4×4 en papel con BFS
+2. Programá BFS con una cola y un diccionario "vino de"
+3. Reconstruí el camino desde la meta hacia atrás
+4. Probá el caso sin camino
+
+## Errores frecuentes
+
+* Marcar como visitado al **sacar** de la cola (se agrega varias veces)
+* Confundir x con y al leer el mapa
+* No manejar el caso sin camino
+
+## Autocorrección (sobre 10)
+
+| Criterio | Puntos |
+|---|---|
+| BFS correcto (19 pasos) | 4 |
+| Camino dibujado | 2 |
+| Celdas visitadas informadas | 2 |
+| Caso sin camino | 2 |

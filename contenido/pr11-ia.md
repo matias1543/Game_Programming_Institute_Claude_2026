@@ -68,6 +68,18 @@ A*(inicio, objetivo):
 * **Coordinación de grupo**: limitar cuántos atacan a la vez ("tokens de ataque"), para que los combates sean justos
 * **Depuración**: dibujar con `Gizmos` los conos de visión, el camino y el estado actual
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: heurística admisible
+* Grilla de 4 direcciones, costo mínimo por celda = 1. Desde (2, 3) hasta (7, 9): Manhattan = |7 − 2| + |9 − 3| = **11**. Nunca hay un camino de menos de 11 pasos, así que no sobreestima
+* Si el piso más barato costara 0,5, Manhattan × 1 **sobreestimaría**: habría que usar Manhattan × 0,5 para seguir encontrando el óptimo
+
+### Ejemplo en un juego
+* En muchos juegos de acción, los enemigos que rodean al jugador se turnan para atacar (tokens de ataque): el combate parece intenso pero el jugador puede reaccionar
+
+### Contraejemplo
+* Un francotirador enemigo que acierta siempre en el primer frame que ve al jugador: técnicamente perfecto, injusto para jugar. Mejor: un láser que avisa y un tiempo de apuntado
+
 ## Errores frecuentes
 * IA "perfecta" que frustra
 * Pathfinding recalculado cada frame para cada enemigo (recalcular cada cierto tiempo o cuando cambia el objetivo)
@@ -98,3 +110,14 @@ A*(inicio, objetivo):
 3. ¿Qué es la heurística de A* y qué condición debe cumplir para encontrar el camino óptimo?
 4. ¿Cómo detectás si un enemigo puede ver al jugador?
 5. ¿Para qué sirven los "tokens de ataque"?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Porque el objetivo de la IA de un juego es generar una experiencia divertida, no ganar: un enemigo perfecto es injusto y frustra. Se le agregan tiempos de reacción, avisos y errores.
+2. Cuando el comportamiento tiene muchas condiciones con prioridades y secuencias reutilizables (por ejemplo, cubrirse, recargar, flanquear), donde una máquina de estados tendría demasiadas transiciones.
+3. Es una estimación del costo que falta desde un nodo hasta la meta. Para encontrar el camino óptimo debe ser **admisible**: nunca sobreestimar el costo real.
+4. Distancia (que esté dentro del rango), ángulo (producto punto contra el coseno de la mitad del cono) y línea de visión (un raycast sin obstáculos en el medio).
+5. Para limitar cuántos enemigos atacan al mismo tiempo: los demás esperan o se reposicionan. El combate queda legible y justo aunque haya muchos enemigos.
+
+</details>

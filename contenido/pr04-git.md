@@ -57,6 +57,25 @@ git add .gitattributes
 * **Bloqueo de archivos** (`git lfs lock`) para binarios que no se pueden fusionar
 * Otros sistemas usados en estudios grandes: **Perforce (Helix Core)** y **Unity Version Control (ex Plastic SCM)**
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: un día de trabajo con Git
+```bash
+git switch -c feature/salto-variable     # rama para la tarea
+# ... cambios ...
+git add Assets/Scripts/ControladorJugador.cs
+git commit -m "Salto con altura variable al soltar el botón"
+git push -u origin feature/salto-variable
+# abrir el pull request, pedir revisión, responder comentarios, mergear
+git switch main && git pull
+```
+
+### Ejemplo en un equipo
+* Un equipo de 3 personas evita conflictos en escenas así: cada uno trabaja en un **prefab** propio (el jugador, los enemigos, la UI) y la escena solo contiene instancias; quien toca la escena avisa en el canal del equipo
+
+### Contraejemplo
+* Un commit "cambios varios" de 40 archivos que mezcla el salto, la UI y un arreglo de audio: si rompe algo, no se puede revertir solo una parte
+
 ## Errores frecuentes
 * Commits gigantes con "varios cambios"
 * Subir `Library/` (cientos de MB que se regeneran solos)
@@ -83,3 +102,14 @@ git add .gitattributes
 3. ¿Para qué sirve Git LFS?
 4. Describí el flujo de una tarea con rama, pull request y revisión.
 5. ¿Por qué las escenas de Unity generan conflictos y cómo se evitan?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. `git add` agrega cambios al área de preparación (elegís qué va en el próximo commit); `git commit` guarda esa foto en el historial con un mensaje.
+2. `Library/`, `Temp/`, `Obj/`, `Logs/`, `UserSettings/` (y las carpetas de builds): Unity las regenera a partir de los assets y la configuración, son muy pesadas y cambian en cada máquina.
+3. Para guardar archivos binarios grandes (texturas, audio, modelos) fuera del historial normal: el repositorio guarda un puntero y el archivo se descarga aparte. Así el repositorio no crece sin control.
+4. Crear una rama desde `main` → commits pequeños → push → abrir un pull request con descripción → otra persona revisa → responder y corregir → mergear → borrar la rama.
+5. Porque son archivos de texto grandes donde muchos cambios (mover un objeto) modifican muchas líneas, y Git no sabe combinarlos con sentido. Se evitan trabajando con prefabs, dividiendo en escenas aditivas y acordando quién toca cada escena.
+
+</details>

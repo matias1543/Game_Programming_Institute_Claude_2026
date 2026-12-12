@@ -59,6 +59,22 @@ color_final = mezclar(color_textura, color_flash, intensidad)   // intensidad: p
   * Texturas grandes, muestreos múltiples
 * **Medir** con el **Frame Debugger** y el profiler de GPU (PR15)
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: costo por resolución
+* Un efecto de pantalla completa ejecuta su fragment shader **una vez por píxel**
+* 1080p: 1920 × 1080 ≈ **2,07 millones** de píxeles · 4K: 3840 × 2160 ≈ **8,29 millones** → 4 veces más trabajo por frame
+* Por eso muchos juegos calculan efectos caros (bloom, oclusión ambiental) a la mitad de la resolución y los escalan
+
+### Ejemplo en un juego
+* El flash blanco al recibir daño y la disolución al morir son efectos muy comunes porque comunican mucho con un costo bajo: un parámetro y una interpolación
+
+### Contraejemplo
+```csharp
+GetComponent<Renderer>().material.color = Color.red;
+```
+`.material` crea una **copia** del material para ese objeto: rompe la agrupación de draw calls y deja materiales sin liberar. Correcto: `MaterialPropertyBlock`.
+
 ## Errores frecuentes
 * Crear un material nuevo por objeto al cambiar propiedades desde código (`renderer.material` duplica el material)
 * Efectos de pantalla completa sin medir su costo
@@ -86,3 +102,14 @@ color_final = mezclar(color_textura, color_flash, intensidad)   // intensidad: p
 3. ¿Qué es un draw call y cómo se reducen?
 4. ¿Qué problema evita un MaterialPropertyBlock?
 5. Describí la lógica de un shader de disolución.
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. El **vertex shader** procesa cada vértice: lo transforma a la posición en pantalla (y puede deformarlo). El **fragment shader** calcula el color de cada fragmento (píxel candidato) del triángulo.
+2. Porque se ejecuta una vez por píxel: 4K tiene 4 veces los píxeles de 1080p, así que el efecto cuesta unas 4 veces más.
+3. Una orden de la CPU a la GPU para dibujar algo con un estado (malla, material). Se reducen compartiendo materiales, con el SRP Batcher, con instancing, combinando mallas estáticas y con atlas de texturas.
+4. Evita crear una copia del material por objeto al cambiar una propiedad: se conserva la agrupación y no se acumulan materiales en memoria.
+5. Se compara un valor de ruido por píxel con un umbral: los píxeles con ruido menor que el umbral se descartan (alpha clip). Al subir el umbral de 0 a 1, el objeto desaparece de forma irregular; una franja justo arriba del umbral se pinta con un color brillante como borde.
+
+</details>

@@ -136,6 +136,22 @@ public class Arma : MonoBehaviour
 // La bala llama a pool.Release(this) al chocar o al salir de pantalla
 ```
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: elegir el patrón por el problema
+| Problema concreto | Patrón | Por qué ese |
+|---|---|---|
+| La barra de vida, el audio y el shake necesitan enterarse del daño | Observer (eventos) | La vida no conoce a quien escucha |
+| 20 balas por segundo generan tirones | Object pool | Elimina crear y destruir |
+| Un jefe con 6 fases y lógica propia en cada una | State | Cada fase en su clase |
+| Deshacer en el editor de niveles | Command | Cada acción sabe deshacerse |
+
+### Ejemplo en un juego
+* Muchos juegos con mucho contenido (cartas, objetos, enemigos) definen cada elemento como **datos** y usan el mismo código para todos: agregar una carta nueva no requiere programar
+
+### Contraejemplo
+* `GameManager` singleton que maneja puntaje, audio, UI, guardado, enemigos y escenas: todo depende de él y cualquier cambio rompe algo lejano
+
 ## Errores frecuentes
 * Aplicar patrones "porque es buena práctica" sin un problema concreto
 * Singletons para todo
@@ -164,3 +180,14 @@ public class Arma : MonoBehaviour
 3. ¿Qué costo tienen los eventos?
 4. ¿Por qué no se guarda la vida actual en un ScriptableObject?
 5. ¿Qué problema resuelve un object pool? ¿Cuándo no hace falta?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Sobreingeniería: interfaces con una sola implementación "por si acaso"; capas de abstracción que nadie usa. Falta de estructura: `if` anidados con muchos estados; una clase que hace todo (o copiar y pegar el mismo código en varios lugares).
+2. Alcanza con `enum` + `switch` cuando hay pocos estados con poca lógica; conviene State cuando los estados son muchos, tienen mucha lógica propia o el comportamiento va a crecer.
+3. El flujo se vuelve menos visible (es difícil seguir quién reacciona), hay que acordarse de desuscribirse y el orden de los receptores no está garantizado.
+4. Porque el asset es compartido: si un enemigo baja su vida, cambia para todos los de ese tipo; y en el editor los cambios en Play Mode quedan guardados en el asset.
+5. Evita crear y destruir muchos objetos (basura de memoria y tirones del GC). No hace falta cuando los objetos son pocos o se crean raramente.
+
+</details>

@@ -38,6 +38,20 @@
 * **Publicar en Steam**: Steamworks SDK (logros, guardado en la nube), subida de builds con SteamPipe. Requiere una cuenta de desarrollador con pago por aplicación (**consultar las condiciones vigentes**)
 * **Checklist técnico de lanzamiento**: build de release, sin logs de debug, guardado probado, opciones de video y audio, manejo de errores, reporte de crashes, versión visible
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: versionado semántico
+* `0.3.0` → `0.3.1`: se corrige un bug del guardado (parche)
+* `0.3.1` → `0.4.0`: se agrega un nivel nuevo (funcionalidad)
+* `0.9.2` → `1.0.0`: lanzamiento
+* El número aparece en el menú del juego: cuando alguien reporta un bug, se sabe en qué versión pasó
+
+### Ejemplo en un equipo
+* Con un build automático en cada push, la persona que hace playtest siempre descarga la última versión sin pedírsela a nadie
+
+### Contraejemplo
+* Subir un build de desarrollo a la tienda: más lento, con logs y con la consola de debug abierta para cualquiera
+
 ## Errores frecuentes
 * Probar solo en el editor y descubrir los problemas en el build
 * Builds sin versión ("¿qué versión tiene el testeador?")
@@ -64,3 +78,14 @@
 3. Nombrá dos particularidades de los builds para web.
 4. ¿Qué ventaja tiene automatizar los builds?
 5. ¿Qué incluirías en un checklist técnico de lanzamiento?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. El de **desarrollo** incluye información de depuración, permite conectar el Profiler y mostrar logs; el de **release** está optimizado, sin herramientas de debug, para los jugadores.
+2. Un backend de compilación de Unity que convierte el código intermedio de C# a C++ y lo compila a código nativo: mejor rendimiento y requerido en algunas plataformas (iOS, web, consolas).
+3. El audio no suena hasta la primera interacción del usuario; el guardado usa el almacenamiento del navegador; el tamaño de descarga importa mucho; hay limitaciones de hilos y memoria.
+4. Que cualquiera obtiene un build actualizado sin pasos manuales, se detectan a tiempo los errores de compilación y tests, y el proceso es reproducible.
+5. Build de release, versión visible, sin logs de debug, guardado probado, opciones de audio y video, controles explicados, rendimiento medido en el hardware mínimo, página de la tienda completa.
+
+</details>

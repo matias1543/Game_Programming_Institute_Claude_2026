@@ -92,6 +92,23 @@ transform.rotation = Quaternion.RotateTowards(transform.rotation, mirar, gradosP
 ```
 * Componer rotaciones: `rotacionA * rotacionB` (el orden importa)
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: ¿el enemigo está detrás del jugador?
+* Jugador en (0, 0, 0) mirando hacia (0, 0, 1); enemigo en (1, 0, −2)
+* Dirección al enemigo: (1, 0, −2) / √5 ≈ (0,447; 0; −0,894)
+* Producto punto con (0, 0, 1) = **−0,894** → negativo: está **detrás** (≈ 153°)
+* Uso: un ataque por la espalda que hace doble daño si el punto es menor que −0,5
+
+### Ejemplo en un juego
+* En los juegos de sigilo, los conos de visión de los guardias se resuelven con este mismo producto punto más un raycast para las paredes
+
+### Contraejemplo
+```csharp
+transform.position += new Vector3(h, 0, v) * velocidad * Time.deltaTime;  // sin normalizar
+```
+En diagonal, el personaje va un 41 % más rápido. Correcto: `Vector3.ClampMagnitude(new Vector3(h, 0, v), 1f)`.
+
 ## Errores frecuentes
 * No normalizar el input (más velocidad en diagonal)
 * Usar grados donde se esperan radianes (`Mathf.Sin` recibe radianes)
@@ -119,3 +136,14 @@ transform.rotation = Quaternion.RotateTowards(transform.rotation, mirar, gradosP
 3. ¿Por qué un personaje puede moverse más rápido en diagonal y cómo se corrige?
 4. ¿Qué devuelve `Atan2` y por qué se usa en lugar de `Atan`?
 5. ¿Por qué `Lerp(x, objetivo, 0.1f)` cada frame depende de los fps?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Restando: `B − A` da el vector de A a B; normalizándolo queda solo la dirección.
+2. Que son **perpendiculares** (90°): ninguno está "adelante" del otro.
+3. Porque el vector (1, 1) mide √2 ≈ 1,41: se mueve un 41 % más rápido. Se corrige normalizando el input o limitando su magnitud a 1.
+4. El ángulo (en radianes) de un vector a partir de sus componentes `y` y `x`. `Atan(y / x)` no distingue cuadrantes opuestos (por ejemplo, (1, 1) y (−1, −1) dan lo mismo) y falla con x = 0; `Atan2` usa los signos de ambos.
+5. Porque se acerca un 10 % por **frame**: a 144 fps se aplica 144 veces por segundo y a 30 fps, 30 veces, así que llega antes con más fps. Se corrige con `1 − exp(−k · deltaTime)`.
+
+</details>

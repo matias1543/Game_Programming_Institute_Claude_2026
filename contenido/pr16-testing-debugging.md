@@ -63,6 +63,26 @@ public class InventarioTests
 * Plantilla: [reporte de bug](../plantillas/reporte-bug.md)
 * Severidad (bloqueante, alta, media, baja) y prioridad (cuándo se arregla) no son lo mismo
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: test de un caso límite
+```csharp
+[Test]
+public void DanioNoBajaDeCero()
+{
+    var vida = new ModeloVida(10);
+    vida.RecibirDanio(25);
+    Assert.AreEqual(0, vida.Actual);
+}
+```
+El test documenta la regla y la protege: si mañana alguien cambia la fórmula, el test avisa.
+
+### Ejemplo en un equipo
+* Un bug clasificado como **severidad alta** (el juego se cierra) pero **prioridad baja** (solo pasa en un idioma que todavía no se publica) se agenda para después; uno de severidad baja en la primera pantalla del juego puede ser prioridad alta
+
+### Contraejemplo
+* Un test que verifica que el salto "se siente bien": la sensación se evalúa con personas, no con asserts
+
 ## Errores frecuentes
 * "Arreglar" sin poder reproducir el bug
 * Cambiar varias cosas a la vez y no saber cuál lo corrigió
@@ -88,3 +108,14 @@ public class InventarioTests
 3. ¿Cómo separás la lógica para poder testearla sin escenas?
 4. ¿Qué no conviene testear automáticamente en un juego?
 5. ¿Qué diferencia hay entre severidad y prioridad?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Porque sin reproducirlo no se puede saber qué lo causa ni comprobar si la corrección funcionó.
+2. **Edit Mode**: corren sin entrar en Play Mode, rápidos, para lógica pura. **Play Mode**: corren el juego (frames, física, escenas), más lentos, para comportamiento integrado.
+3. Poniendo la lógica en clases de C# que no heredan de `MonoBehaviour` (por ejemplo, el inventario o el cálculo de daño) y dejando a los componentes solo como conexión con Unity.
+4. Lo que se evalúa con personas: la sensación del control, si es divertido, si el arte se lee bien; y lo que cambia todo el tiempo en el prototipo.
+5. **Severidad**: cuánto daño causa el bug (se cierra el juego, se pierde la partida). **Prioridad**: cuándo conviene arreglarlo según el impacto en el proyecto y los jugadores.
+
+</details>

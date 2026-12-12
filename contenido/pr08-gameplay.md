@@ -82,6 +82,25 @@ cada paso de física:
 * **Eventos de juego** que disparan feedback sin acoplar la lógica a los efectos (PR09)
 * Siempre con **opciones de accesibilidad** (reducir sacudidas y destellos)
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: input buffering en una línea de tiempo
+```
+t = 0,00 s  el jugador está cayendo
+t = 0,05 s  presiona saltar (está en el aire: no puede) → buffer = 0,12 s
+t = 0,10 s  toca el piso; el buffer sigue en 0,07 → salta
+```
+Sin buffer, el salto presionado a los 0,05 s se pierde y el jugador siente que "el juego no le respondió".
+
+### Ejemplo en un juego
+* Los juegos de plataformas de precisión suelen combinar coyote time y buffer de unas pocas centésimas de segundo: el jugador no los nota, pero sí nota su ausencia
+
+### Contraejemplo
+```csharp
+void FixedUpdate() { if (Input.GetButtonDown("Jump")) Saltar(); }
+```
+`GetButtonDown` es verdadero solo en el frame en que se presionó; si en ese frame no corrió `FixedUpdate`, el salto se pierde.
+
 ## Errores frecuentes
 * Input leído en `FixedUpdate` (se pierden pulsaciones)
 * Lógica de movimiento mezclada con lectura de teclas
@@ -111,3 +130,14 @@ cada paso de física:
 3. ¿Por qué la cámara se actualiza en `LateUpdate`?
 4. Describí una zona muerta de cámara y para qué sirve.
 5. ¿Qué riesgo tiene implementar el hit stop con `Time.timeScale`?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. El código del juego pregunta por acciones ("saltar") y no por teclas: se pueden cambiar o agregar controles (joystick, remapeo) sin tocar el código del personaje.
+2. Porque `FixedUpdate` puede no correr en un frame (o correr varias veces): las pulsaciones de un frame se pierden o se duplican. Se lee en `Update`, se guarda y se usa en `FixedUpdate`.
+3. Porque corre después de todos los `Update`: el jugador ya se movió en ese frame y la cámara lo sigue sin temblar.
+4. Un rectángulo alrededor del centro de la cámara dentro del cual el jugador se mueve sin que la cámara se mueva. Evita que la cámara se sacuda con cada pequeño movimiento.
+5. Que afecta a todo lo que usa tiempo escalado (física, animaciones, temporizadores) y, si algo falla antes de restaurarlo, el juego queda congelado. Hay que esperar con tiempo no escalado y restaurarlo siempre.
+
+</details>

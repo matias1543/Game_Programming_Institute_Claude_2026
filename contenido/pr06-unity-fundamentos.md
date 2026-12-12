@@ -121,6 +121,26 @@ Assets/
 * **Assembly Definitions** (`.asmdef`): separan el código en ensamblados; compilan más rápido y obligan a ordenar las dependencias (útil en proyectos medianos o grandes)
 * **Paquetes** (*Package Manager*): Input System, Cinemachine, AI Navigation, Netcode, etc.
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: dónde va cada cosa
+| Tarea | Método | Por qué |
+|---|---|---|
+| Obtener el `Rigidbody` propio | `Awake` | Solo depende del propio objeto |
+| Buscar al jugador por referencia | `Start` | Otros objetos ya hicieron su `Awake` |
+| Leer el input | `Update` | Corre cada frame: no se pierden pulsaciones |
+| Aplicar fuerzas | `FixedUpdate` | Sincronizado con el paso de la física |
+| Mover la cámara | `LateUpdate` | El jugador ya se movió en este frame |
+
+### Ejemplo en un juego
+* Un temporizador de bomba de 10 s implementado con `Time.deltaTime` explota a los 10 s en cualquier computadora; uno que resta 1 por frame explota a los 10 s solo a... 1 fps
+
+### Contraejemplo
+```csharp
+void Update() { var jugador = GameObject.Find("Jugador"); /* ... */ }
+```
+Recorre la escena cada frame. Correcto: una referencia asignada en el Inspector o buscada una vez en `Start`.
+
 ## Errores frecuentes
 * Mover cosas sin `Time.deltaTime`
 * Física en `Update` en lugar de `FixedUpdate`
@@ -150,3 +170,14 @@ Assets/
 3. ¿Por qué la física va en `FixedUpdate`?
 4. ¿Qué pasa con un movimiento que no usa `Time.deltaTime` cuando el juego corre a 30 y a 144 fps?
 5. ¿Por qué no conviene usar `GameObject.Find` en `Update`?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Un ciclo que se repite muchas veces por segundo (leer input, actualizar, dibujar) haga algo el usuario o no. Una aplicación web espera eventos (un clic, una respuesta) y solo entonces hace algo.
+2. `Awake` se llama al crear el objeto (aunque el componente esté desactivado) y sirve para prepararse a sí mismo; `Start` se llama justo antes del primer `Update` con el componente activo, cuando los demás ya hicieron su `Awake`, y sirve para conectarse con otros.
+3. Porque la física avanza en pasos fijos para ser estable y predecible; `FixedUpdate` corre sincronizado con esos pasos, sin importar los fps.
+4. Se mueve 4,8 veces más a 144 fps que a 30, porque avanza una cantidad fija **por frame**. Con `deltaTime`, avanza lo mismo por segundo.
+5. Porque recorre todos los objetos de la escena comparando nombres en cada frame: es lento, se rompe si alguien cambia el nombre y genera dependencia oculta.
+
+</details>

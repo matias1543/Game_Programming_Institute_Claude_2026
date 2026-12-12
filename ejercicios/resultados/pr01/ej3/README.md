@@ -2,6 +2,10 @@
 
 [Ver consigna](../../../consignas/pr01/ej3.md)
 
+> **Modo examen:** mirá esta resolución **después** de intentar el ejercicio. Es una respuesta de referencia: tu versión puede ser distinta y estar muy bien si cumple los criterios de la autocorrección.
+
+## Respuesta
+
 **Por qué alcanzan 7 intentos:** con búsqueda binaria cada respuesta descarta la mitad: 100 → 50 → 25 → 13 → 7 → 4 → 2 → 1. Como 2⁷ = 128 ≥ 100, 7 intentos alcanzan siempre.
 
 **Pseudocódigo:**
@@ -51,3 +55,31 @@ static int LeerNumero(string mensaje, int min, int max)
 }
 ```
 </details>
+
+### Respuesta de referencia
+
+La implementación completa ya está en la sección anterior. Cómo verificar que funciona:
+* Jugá aplicando búsqueda binaria (50, después 25 o 75...): siempre llegás en 7 intentos o menos
+* Probá entradas inválidas: texto, 0, 101, vacío. El programa tiene que volver a pedir sin gastar un intento
+
+## Cómo se llega
+
+1. Calculá por qué alcanzan 7 intentos (2⁷ = 128 ≥ 100)
+2. Escribí el pseudocódigo del loop de intentos
+3. Separá la lectura validada en una función `LeerNumero`
+4. Agregá el loop externo para jugar otra vez
+
+## Errores frecuentes
+
+* `Random.Next(1, 100)` nunca devuelve 100: el máximo es exclusivo
+* Contar un intento cuando la entrada es inválida
+* Mezclar la validación con la lógica del juego
+
+## Autocorrección (sobre 10)
+
+| Criterio | Puntos |
+|---|---|
+| Juego completo con 7 intentos | 4 |
+| Validación de entrada | 2 |
+| Jugar otra vez | 2 |
+| Explicación de los 7 intentos | 2 |

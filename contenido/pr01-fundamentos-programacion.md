@@ -61,7 +61,32 @@ mientras vidas > 0:
 * **`var`**: el compilador deduce el tipo (`var puntos = 0;` es `int`)
 * **Constantes**: `const int VidasMaximas = 5;`
 
-### Errores frecuentes
+### Ejemplos resueltos
+
+### Ejemplo resuelto: del problema al código
+**Problema:** "El jugador recupera 10 de vida por segundo mientras está quieto, sin pasar la vida máxima".
+1. **Datos:** vida, vidaMaxima, estaQuieto, segundos transcurridos
+2. **Pseudocódigo:**
+```
+si estaQuieto:
+    vida = mínimo(vida + 10 * segundos, vidaMaxima)
+```
+3. **Código:**
+```csharp
+if (estaQuieto) vida = Math.Min(vida + 10f * segundos, vidaMaxima);
+```
+4. **Casos de prueba:** vida 50, máximo 100, 2 s → 70 · vida 95, 1 s → 100 (no 105) · en movimiento → no cambia
+
+### Ejemplo en un juego
+* En un roguelike por turnos, el loop del juego es literalmente un `while (jugadorVivo)` que espera la acción del jugador, resuelve los turnos de los enemigos y redibuja: lo mismo que el combate de consola de este módulo
+
+### Contraejemplo
+```csharp
+int porcentaje = vida / vidaMaxima * 100;   // con vida 50 y máximo 100 da 0
+```
+La división entre enteros descarta los decimales **antes** de multiplicar. Correcto: `vida * 100 / vidaMaxima` o `(float)vida / vidaMaxima * 100f`.
+
+## Errores frecuentes
 * Olvidar la `f` en los `float` (`float x = 0.5;` no compila)
 * Comparar `float` con `==` (por errores de redondeo `0.1f + 0.2f == 0.3f` puede ser falso)
 * Confundir `=` (asignar) con `==` (comparar)
@@ -188,3 +213,23 @@ mapa[2, 3] = '#';
 3. ¿Qué diferencia hay entre `while` y `for`?
 4. Escribí una función que reciba la vida y el daño, y devuelva la vida nueva sin bajar de 0.
 5. ¿Qué tres tipos de errores hay y cuál es el más difícil de encontrar?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Una secuencia finita de pasos precisos para resolver un problema. Ejemplo:
+```
+si no tengo la llave: buscar la llave
+meter la llave en la cerradura
+girar la llave
+si la puerta no abre: probar girar al otro lado
+empujar la puerta
+```
+2. `7 / 2` = **3** (división entera: los dos son `int` y se descarta la parte decimal); `7 / 2f` = **3,5** (al ser uno `float`, la división es de punto flotante).
+3. `while` repite mientras una condición sea verdadera, sin saber cuántas veces; `for` se usa cuando se conoce la cantidad de repeticiones (o se recorre con un contador).
+4. ```csharp
+int AplicarDanio(int vida, int danio) => Math.Max(0, vida - danio);
+```
+5. De **sintaxis** (no compila), de **ejecución** (se detiene con una excepción) y **lógicos** (corre pero hace algo incorrecto). Los lógicos son los más difíciles: no hay ningún aviso.
+
+</details>
